@@ -126,4 +126,4 @@ if __name__ == "__main__":
     app.router.add_post("/api/world", save_world)
     app.router.add_post("/api/memories", inject_memory)
     app.router.add_post("/api/settings", update_settings)
-    web.run_app(app, host="0.0.0.0", port=8000)
+    web.run_app(app, host="127.0.0.1", port=8000)

@@ -3,22 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AetherRP Studio i</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#7c3aed">
+  <title>AetherRP Studio i</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#7c3aed">
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #09090b; color: #f4f4f5; }
+    body { 
+      font-family: 'Plus Jakarta Sans', sans-serif; 
+      background: linear-gradient(135deg, #0a0a0f 0%, #1a0f2e 50%, #0f0a1f 100%);
+      background-attachment: fixed;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
     .rp-prose { font-family: 'Merriweather', serif; line-height: 1.85; }
-    .glass { background: rgba(24, 24, 27, 0.78); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); }
-    .btn-primary { background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%); transition: all 0.2s ease; }
-    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 25px -5px rgba(124, 58, 237, 0.5); }
-    .btn-emerald { background: linear-gradient(135deg, #059669 0%, #0d9488 100%); }
-    .btn-amber { background: linear-gradient(135deg, #d97706 0%, #ea580c 100%); }
+    .glass { 
+      background: rgba(24, 24, 27, 0.82); 
+      backdrop-filter: blur(16px); 
+      border: 1px solid rgba(124, 58, 237, 0.15);
+      box-shadow: 0 8px 32px -12px rgb(124 58 237);
+    }
+    .btn-primary { 
+      background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%); 
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-primary:hover { 
+      transform: translateY(-2px) scale(1.02); 
+      box-shadow: 0 20px 25px -5px rgb(124 58 237 / 0.4);
+    }
+    .header-glow {
+      box-shadow: 0 0 40px -10px rgb(124 58 237);
+    }
   </style>
 </head>
 <body class="h-screen flex flex-col overflow-hidden">
 
-    <header class="glass px-4 py-3 flex items-center justify-between z-20 border-b border-white/5">
+    <header class="glass px-4 py-3 flex items-center justify-between z-20 border-b border-white/5 header-glow">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-2xl btn-primary flex items-center justify-center font-bold text-white shadow-xl shadow-purple-500/50 text-xl transition-all hover:scale-110">Æ</div>
         <div>
@@ -196,7 +216,7 @@
   <!-- Input Bar Khusus Tab Roleplay -->
   <footer id="chat-input-bar" class="glass fixed bottom-0 left-0 right-0 p-3 z-20">
     <div class="max-w-4xl mx-auto flex gap-2">
-      <textarea id="msg-input" rows="1" placeholder="Tulis aksi atau dialog MC Anda... (*aksi* dan &quot;dialog&quot;)" class="flex-1 bg-zinc-900/90 border border-purple-500/50 rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:border-purple-500 resize-none shadow-inner"></textarea>
+      <textarea id="msg-input" rows="1" placeholder="Tulis aksi atau dialog MC Anda... (*aksi* dan \"dialog\")" class="flex-1 bg-zinc-900/90 border border-purple-500/50 rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:border-purple-500 resize-none shadow-inner"></textarea>
       <button onclick="sendMessage()" id="send-btn" class="btn-primary px-5 rounded-2xl font-semibold text-sm text-white flex items-center gap-1.5 shadow-lg hover:scale-105 active:scale-95 transition-all">
         <span>Kirim</span> ✨
       </button>
@@ -300,11 +320,11 @@
           age: document.getElementById('c-age').value,
           portrait_url: document.getElementById('c-portrait').value,
           speech_style: document.getElementById('c-speech').value,
-          appearance: document.getElementById('c-appear').value,
-          personality: document.getElementById('c-person').value,
-          background: document.getElementById('c-bg').value,
-          secrets: document.getElementById('c-secret').value,
-          hidden_agenda: document.getElementById('c-agenda').value
+          appearance: document.getElementByid('c-appear').value,
+          personality: document.getElementByid('c-person').value,
+          background: document.getElementByid('c-bg').value,
+          secrets: document.getElementByid('c-secret').value,
+          hidden_agenda: document.getElementByid('c-agenda').value
         })
       });
       alert('Karakter berhasil ditambahkan!');
@@ -317,9 +337,9 @@
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
           category: document.getElementById('w-cat').value,
-          title: document.getElementById('w-title').value,
-          content: document.getElementById('w-content').value,
-          is_canon_locked: document.getElementById('w-lock').checked
+          title: document.getElementByid('w-title').value,
+          content: document.getElementByid('w-content').value,
+          is_canon_locked: document.getElementByid('w-lock').checked
         })
       });
       alert('Entri Dunia disimpan!');
@@ -331,10 +351,10 @@
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-          layer: document.getElementById('m-layer').value,
-          subject: document.getElementById('m-subject').value,
-          content: document.getElementById('m-content').value,
-          is_canon_locked: document.getElementById('m-lock').checked
+          layer: document.getElementByid('m-layer').value,
+          subject: document.getElementByid('m-subject').value,
+          content: document.getElementByid('m-content').value,
+          is_canon_locked: document.getElementByid('m-lock').checked
         })
       });
       alert('Memori disuntikkan ke AI!');
@@ -346,14 +366,14 @@
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-          absolute_mc_control: document.getElementById('set-mc').checked,
-          anti_repetition: document.getElementById('set-rep').checked,
-          canon_enforcement: document.getElementById('set-canon').checked,
-          npc_independence: document.getElementById('set-npc').checked,
-          pacing_control: document.getElementById('set-pacing').value,
-          narration_length: document.getElementById('set-length').value,
-          dialogue_ratio: document.getElementById('set-ratio').value,
-          genre: document.getElementById('set-genre').value
+          absolute_mc_control: document.getElementByid('set-mc').checked,
+          anti_repetition: document.getElementByid('set-rep').checked,
+          canon_enforcement: document.getElementByid('set-canon').checked,
+          npc_independence: document.getElementByid('set-npc').checked,
+          pacing_control: document.getElementByid('set-pacing').value,
+          narration_length: document.getElementByid('set-length').value,
+          dialogue_ratio: document.getElementByid('set-ratio').value,
+          genre: document.getElementByid('set-genre').value
         })
       });
       alert('Aturan Roleplay diperbarui!');
@@ -364,10 +384,10 @@
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-          name: document.getElementById('p-name').value,
-          base_url: document.getElementById('p-url').value,
-          api_key: document.getElementById('p-key').value,
-          models: document.getElementById('p-models').value
+          name: document.getElementByid('p-name').value,
+          base_url: document.getElementByid('p-url').value,
+          api_key: document.getElementByid('p-key').value,
+          models: document.getElementByid('p-models').value
         })
       });
       alert('Provider API tersimpan!');
@@ -379,9 +399,9 @@
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-          worker_role: document.getElementById('wk-role').value,
-          provider_id: document.getElementById('wk-provider').value,
-          model_name: document.getElementById('wk-model').value
+          worker_role: document.getElementByid('wk-role').value,
+          provider_id: document.getElementByid('wk-provider').value,
+          model_name: document.getElementByid('wk-model').value
         })
       });
       alert('AI Worker berhasil dikonfigurasi!');
