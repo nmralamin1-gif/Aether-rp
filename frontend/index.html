@@ -320,11 +320,11 @@
           age: document.getElementById('c-age').value,
           portrait_url: document.getElementById('c-portrait').value,
           speech_style: document.getElementById('c-speech').value,
-          appearance: document.getElementByid('c-appear').value,
-          personality: document.getElementByid('c-person').value,
-          background: document.getElementByid('c-bg').value,
-          secrets: document.getElementByid('c-secret').value,
-          hidden_agenda: document.getElementByid('c-agenda').value
+          appearance: document.getElementById.value,
+          personality: document.getElementById.value,
+          background: document.getElementById.value,
+          secrets: document.getElementById.value,
+          hidden_agenda: document.getElementById.value
         })
       });
       alert('Karakter berhasil ditambahkan!');
@@ -337,9 +337,9 @@
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
           category: document.getElementById('w-cat').value,
-          title: document.getElementByid('w-title').value,
-          content: document.getElementByid('w-content').value,
-          is_canon_locked: document.getElementByid('w-lock').checked
+          title: document.getElementById.value,
+          content: document.getElementById.value,
+          is_canon_locked: document.getElementById.checked
         })
       });
       alert('Entri Dunia disimpan!');
@@ -351,10 +351,10 @@
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-          layer: document.getElementByid('m-layer').value,
-          subject: document.getElementByid('m-subject').value,
-          content: document.getElementByid('m-content').value,
-          is_canon_locked: document.getElementByid('m-lock').checked
+          layer: document.getElementById.value,
+          subject: document.getElementById.value,
+          content: document.getElementById.value,
+          is_canon_locked: document.getElementById.checked
         })
       });
       alert('Memori disuntikkan ke AI!');
@@ -370,10 +370,10 @@
           anti_repetition: document.getElementByid('set-rep').checked,
           canon_enforcement: document.getElementByid('set-canon').checked,
           npc_independence: document.getElementByid('set-npc').checked,
-          pacing_control: document.getElementByid('set-pacing').value,
-          narration_length: document.getElementByid('set-length').value,
-          dialogue_ratio: document.getElementByid('set-ratio').value,
-          genre: document.getElementByid('set-genre').value
+          pacing_control: document.getElementById.value,
+          narration_length: document.getElementById.value,
+          dialogue_ratio: document.getElementById.value,
+          genre: document.getElementById.value
         })
       });
       alert('Aturan Roleplay diperbarui!');
