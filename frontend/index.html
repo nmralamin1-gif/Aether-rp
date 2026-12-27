@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AetherRP Studio i</title><link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#7c3aed">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #09090b; color: #f4f4f5; }
+    .rp-prose { font-family: 'Merriweather', serif; line-height: 1.85; }
+    .glass { background: rgba(24, 24, 27, 0.78); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.08); }
+    .btn-primary { background: linear-gradient(135deg, #7c3aed 0%, #db2777 100%); transition: all 0.2s ease; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 25px -5px rgba(124, 58, 237, 0.5); }
+    .btn-emerald { background: linear-gradient(135deg, #059669 0%, #0d9488 100%); }
+    .btn-amber { background: linear-gradient(135deg, #d97706 0%, #ea580c 100%); }
+  </style>
+</head>
+<body class="h-screen flex flex-col overflow-hidden">
+
+    <header class="glass px-4 py-3 flex items-center justify-between z-20 border-b border-white/5">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-2xl btn-primary flex items-center justify-center font-bold text-white shadow-xl shadow-purple-500/50 text-xl transition-all hover:scale-110">Æ</div>
+        <div>
+          <h1 class="font-bold text-lg tracking-tighter bg-gradient-to-r from-purple-400 via-pink-400 to-violet-400 bg-clip-text text-transparent">AetherRP Engine</h1>
+          <p class="text-[10px] text-zinc-400 font-mono">7-Layer Memory • Autonomous NPC • Multi-Worker</p>
+        </div>
+      </div>
+      <div class="flex gap-1.5 overflow-x-auto scrollbar-hide">
+        <button onclick="switchTab('chat')" class="tab-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-purple-600/30 text-purple-300 border border-purple-500/40 transition-all hover:scale-105 active:scale-95" data-tab="chat">🎭 Roleplay</button>
+        <button onclick="switchTab('chars')" class="tab-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700 transition-all" data-tab="chars">👤 Karakter</button>
+        <button onclick="switchTab('world')" class="tab-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700 transition-all" data-tab="world">🌍 Dunia</button>
+        <button onclick="switchTab('memory')" class="tab-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700 transition-all" data-tab="memory">🧠 Memori</button>
+        <button onclick="switchTab('rules')" class="tab-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700 transition-all" data-tab="rules">⚖️ Aturan</button>
+        <button onclick="switchTab('api')" class="tab-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-zinc-800/80 text-zinc-300 hover:bg-zinc-700 transition-all" data-tab="api">🔌 AI & API</button>
+      </div>
+    </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 overflow-y-auto p-4 pb-24 max-w-4xl w-full mx-auto">
+
+    <!-- TAB 1: ROLEPLAY ENGINE -->
+    <section id="tab-chat" class="space-y-4">
+      <div id="chat-feed" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB 2: CHARACTER STUDIO -->
+    <section id="tab-chars" class="hidden space-y-4">
+      <div class="glass p-5 rounded-2xl space-y-3">
+        <h2 class="font-bold text-base text-purple-300">✨ Character Studio (Tanpa Batas)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input id="c-name" placeholder="Nama Karakter" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+          <input id="c-age" placeholder="Usia & Ras/Peran" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+          <input id="c-portrait" placeholder="URL Portrait / Avatar" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+          <input id="c-speech" placeholder="Cara Bicara & Kebiasaan" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+        </div>
+        <textarea id="c-appear" rows="2" placeholder="Penampilan Fisik..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm"></textarea>
+        <textarea id="c-person" rows="2" placeholder="Kepribadian, Motivasi, Kelemahan..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm"></textarea>
+        <textarea id="c-bg" rows="2" placeholder="Background & Sejarah Hidup..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm"></textarea>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input id="c-secret" placeholder="Rahasia Tersembunyi" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+          <input id="c-agenda" placeholder="Hidden Agenda (Tujuan Rahasia NPC)" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+        </div>
+        <button onclick="createCharacter()" class="btn-primary w-full py-2.5 rounded-xl font-semibold text-sm text-white shadow-lg">+ Simpan Karakter ke Dunia</button>
+      </div>
+      <div id="char-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- TAB 3: WORLDBUILDING STUDIO -->
+    <section id="tab-world" class="hidden space-y-4">
+      <div class="glass p-5 rounded-2xl space-y-3">
+        <h2 class="font-bold text-base text-emerald-300">🌍 Worldbuilding & Lore Studio</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <select id="w-cat" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+            <option>Negara & Kerajaan</option>
+            <option>Kota & Lokasi</option>
+            <option>Organisasi & Perusahaan</option>
+            <option>Sejarah Dunia</option>
+            <option>Sistem Sosial & Politik</option>
+            <option>Aturan Dunia & Hukum Sihir/Teknologi</option>
+            <option>Timeline Peristiwa</option>
+          </select>
+          <input id="w-title" placeholder="Judul Entri Lore" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+        </div>
+        <textarea id="w-content" rows="3" placeholder="Detail mendalam tentang dunia, faksi, atau aturan..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm"></textarea>
+        <label class="flex items-center gap-2 text-xs text-zinc-300">
+          <input type="checkbox" id="w-lock" checked class="accent-emerald-500"> 🔒 Canon Lock (Wajib dipatuhi Lore AI)
+        </label>
+        <button onclick="createWorld()" class="btn-emerald w-full py-2.5 rounded-xl font-semibold text-sm text-white">+ Tambah ke Ensiklopedia Dunia</button>
+      </div>
+      <div id="world-list" class="space-y-2"></div>
+    </section>
+
+    <!-- TAB 4: 7-LAYER MEMORY ENGINE -->
+    <section id="tab-memory" class="hidden space-y-4">
+      <div class="glass p-5 rounded-2xl space-y-3">
+        <h2 class="font-bold text-base text-amber-300">🧠 7-Layer Memory & Manual Memory Injection</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <select id="m-layer" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+            <option value="ledger">Knowledge Ledger (Fakta Canon)</option>
+            <option value="long_term">Long-Term Memory (Sejarah Cerita)</option>
+            <option value="character">Character Memory (Pengalaman NPC)</option>
+            <option value="relationship">Relationship Memory (Status Hubungan)</option>
+            <option value="event">Event Memory (Kejadian Penting)</option>
+            <option value="timeline">Timeline Memory (Urutan Peristiwa)</option>
+            <option value="short_term">Short-Term Memory (Konteks Aktif)</option>
+          </select>
+          <input id="m-subject" placeholder="Subjek (Nama NPC / Lokasi / Topik)" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+        </div>
+        <textarea id="m-content" rows="2" placeholder="Isi memori atau fakta canon yang wajib diingat AI..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm"></textarea>
+        <label class="flex items-center gap-2 text-xs text-zinc-300">
+          <input type="checkbox" id="m-lock" checked class="accent-amber-500"> 🔒 Kunci Fakta (Canon Enforcement)
+        </label>
+        <button onclick="injectMemory()" class="btn-amber w-full py-2.5 rounded-xl font-semibold text-sm text-white">+ Suntikkan Memori Baru</button>
+      </div>
+      <div id="memory-list" class="space-y-2"></div>
+    </section>
+
+    <!-- TAB 5: PENGATURAN WAJIB (ROLEPLAY RULES) -->
+    <section id="tab-rules" class="hidden space-y-4">
+      <div class="glass p-5 rounded-2xl space-y-4">
+        <h2 class="font-bold text-base text-pink-300">⚖️ Pengaturan Hukum & Dinamika Roleplay</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+          <label class="flex items-center justify-between bg-zinc-900 p-3 rounded-xl border border-zinc-800">
+            <span>🛡️ Absolute MC Control</span>
+            <input type="checkbox" id="set-mc" checked class="accent-purple-500 w-4 h-4">
+          </label>
+          <label class="flex items-center justify-between bg-zinc-900 p-3 rounded-xl border border-zinc-800">
+            <span>🔁 Anti-Repetition Engine</span>
+            <input type="checkbox" id="set-rep" checked class="accent-purple-500 w-4 h-4">
+          </label>
+          <label class="flex items-center justify-between bg-zinc-900 p-3 rounded-xl border border-zinc-800">
+            <span>📜 Canon Enforcement</span>
+            <input type="checkbox" id="set-canon" checked class="accent-purple-500 w-4 h-4">
+          </label>
+          <label class="flex items-center justify-between bg-zinc-900 p-3 rounded-xl border border-zinc-800">
+            <span>🤖 NPC Independence</span>
+            <input type="checkbox" id="set-npc" checked class="accent-purple-500 w-4 h-4">
+          </label>
+          <div>
+            <label class="text-xs text-zinc-400">Pacing Control</label>
+            <select id="set-pacing" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 mt-1">
+              <option value="slow">Slow-Burn (Mendalam & Bertahap)</option>
+              <option value="balanced" selected>Balanced</option>
+              <option value="fast">Fast-Paced (Aksi Cepat)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-zinc-400">Narration Length</label>
+            <select id="set-length" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 mt-1">
+              <option value="short">Short (Ringkas)</option>
+              <option value="medium" selected>Medium (Standar Sinematik)</option>
+              <option value="detailed">Detailed (Novel Panjang)</option>
+            </select>
+          </div>
+          <input id="set-ratio" value="50:50" placeholder="Dialogue Ratio (misal 60:40)" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5">
+          <input id="set-genre" value="Dark Fantasy / Thriller" placeholder="Genre Configuration" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5">
+        </div>
+        <button onclick="saveSettings()" class="btn-primary w-full py-2.5 rounded-xl font-semibold text-sm text-white">Simpan Konfigurasi Aturan</button>
+      </div>
+    </section>
+
+    <!-- TAB 6: MULTI-PROVIDER API & AI WORKERS -->
+    <section id="tab-api" class="hidden space-y-4">
+      <div class="glass p-5 rounded-2xl space-y-3">
+        <h2 class="font-bold text-base text-cyan-300">🔌 Multi-Provider API Manager</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input id="p-name" placeholder="Nama Provider (misal: OpenRouter / Groq / DeepSeek)" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+          <input id="p-url" placeholder="Base URL (misal: https://openrouter.ai/api/v1)" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+          <input id="p-key" type="password" placeholder="API Key (sk-...)" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+          <input id="p-models" placeholder="Daftar Model (pisahkan koma)" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+        </div>
+        <button onclick="addProvider()" class="btn-emerald w-full py-2.5 rounded-xl font-semibold text-sm text-white">+ Tambah Provider API</button>
+      </div>
+
+      <div class="glass p-5 rounded-2xl space-y-3">
+        <h2 class="font-bold text-base text-purple-300">⚙️ Pembagian Tugas AI Worker</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <select id="wk-role" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+            <option value="main_story">Main Story AI (Model Utama)</option>
+            <option value="memory_ai">Memory AI (Model Kecil & Cepat)</option>
+            <option value="lore_ai">Lore AI (Model Reasoning)</option>
+            <option value="director_ai">Director AI (Alur & Konflik)</option>
+            <option value="summarizer_ai">Summarizer AI (Scene Recap)</option>
+            <option value="npc_ai">NPC AI (Perilaku Karakter)</option>
+          </select>
+          <select id="wk-provider" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm"></select>
+          <input id="wk-model" placeholder="Nama Model (misal: anthropic/claude-3.5-sonnet)" class="bg-zinc-900 border border-zinc-700 rounded-xl p-2.5 text-sm">
+        </div>
+        <button onclick="assignWorker()" class="btn-primary w-full py-2.5 rounded-xl font-semibold text-sm text-white">Tetapkan Model ke Worker</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Input Bar Khusus Tab Roleplay -->
+  <footer id="chat-input-bar" class="glass fixed bottom-0 left-0 right-0 p-3 z-20">
+    <div class="max-w-4xl mx-auto flex gap-2">
+      <textarea id="msg-input" rows="1" placeholder="Tulis aksi atau dialog MC Anda... (*aksi* dan &quot;dialog&quot;)" class="flex-1 bg-zinc-900/90 border border-purple-500/50 rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:border-purple-500 resize-none shadow-inner"></textarea>
+      <button onclick="sendMessage()" id="send-btn" class="btn-primary px-5 rounded-2xl font-semibold text-sm text-white flex items-center gap-1.5 shadow-lg hover:scale-105 active:scale-95 transition-all">
+        <span>Kirim</span> ✨
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.getElementById('chat-input-bar').style.display = (tab === 'chat') ? 'block' : 'none';
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('bg-purple-600/30', 'text-purple-300', 'border', 'border-purple-500/40');
+        b.classList.add('bg-zinc-800/80', 'text-zinc-300');
+      });
+      const active = document.querySelector(`[data-tab="${tab}"]`);
+      active.classList.add('bg-purple-600/30', 'text-purple-300', 'border', 'border-purple-500/40');
+      loadState();
+    }
+
+    async function loadState() {
+      const res = await fetch('/api/state');
+      const data = await res.json();
+
+      const provSelect = document.getElementById('wk-provider');
+      provSelect.innerHTML = data.providers.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+
+      document.getElementById('char-list').innerHTML = data.characters.map(c => `
+        <div class="glass p-4 rounded-2xl border border-zinc-800">
+          <div class="flex items-center gap-3">
+            <img src="${c.portrait_url || 'https://api.dicebear.com/7.x/bottts/svg?seed=' + c.name}" class="w-12 h-12 rounded-xl object-cover bg-zinc-800">
+            <div>
+              <h3 class="font-bold text-sm text-purple-300">${c.name} <span class="text-xs text-zinc-400">(${c.age})</span></h3>
+              <p class="text-xs text-emerald-400">Emosi: ${c.emotional_state}</p>
+            </div>
+          </div>
+          <p class="text-xs text-zinc-300 mt-2">${c.personality}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('world-list').innerHTML = data.world.map(w => `
+        <div class="glass p-3 rounded-xl">
+          <div class="flex justify-between">
+            <span class="text-xs font-bold text-emerald-400">[${w.category}] ${w.title}</span>
+            ${w.is_canon_locked ? '<span class="text-xs">🔒</span>' : ''}
+          </div>
+          <p class="text-xs text-zinc-300 mt-1">${w.content}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('memory-list').innerHTML = data.memories.map(m => `
+        <div class="glass p-3 rounded-xl flex justify-between items-start gap-2">
+          <div>
+            <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">${m.layer}</span>
+            <span class="text-xs font-semibold text-zinc-200 ml-1">${m.subject}</span>
+            <p class="text-xs text-zinc-400 mt-1">${m.content}</p>
+          </div>
+          ${m.is_canon_locked ? '<span class="text-xs">🔒</span>' : ''}
+        </div>
+      `).join('');
+
+      const feed = document.getElementById('chat-feed');
+      feed.innerHTML = data.history.map(h => `
+        <div class="${h.role === 'user' ? 'ml-8 bg-purple-950/40 border-purple-500/30' : 'mr-4 glass'} border p-4 rounded-2xl">
+          <div class="text-[11px] font-bold mb-1 ${h.role === 'user' ? 'text-purple-300' : 'text-pink-400'}">${h.sender_name}</div>
+          <div class="rp-prose text-sm text-zinc-100 whitespace-pre-wrap">${h.content}</div>
+        </div>
+      `).join('');
+    }
+
+    async function sendMessage() {
+      const input = document.getElementById('msg-input');
+      const btn = document.getElementById('send-btn');
+      const message = input.value.trim();
+      if (!message) return;
+
+      input.value = '';
+      btn.disabled = true;
+      btn.innerHTML = 'Menulis...';
+
+      const feed = document.getElementById('chat-feed');
+      feed.innerHTML += `<div class="ml-8 bg-purple-950/40 border border-purple-500/30 p-4 rounded-2xl"><div class="text-[11px] font-bold text-purple-300 mb-1">MC</div><div class="rp-prose text-sm">${message}</div></div>`;
+
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ message })
+      });
+      await res.json();
+      btn.disabled = false;
+      btn.innerHTML = '<span>Kirim</span> ✨';
+      loadState();
+    }
+
+    async function createCharacter() {
+      await fetch('/api/characters', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          name: document.getElementById('c-name').value,
+          age: document.getElementById('c-age').value,
+          portrait_url: document.getElementById('c-portrait').value,
+          speech_style: document.getElementById('c-speech').value,
+          appearance: document.getElementById('c-appear').value,
+          personality: document.getElementById('c-person').value,
+          background: document.getElementById('c-bg').value,
+          secrets: document.getElementById('c-secret').value,
+          hidden_agenda: document.getElementById('c-agenda').value
+        })
+      });
+      alert('Karakter berhasil ditambahkan!');
+      loadState();
+    }
+
+    async function createWorld() {
+      await fetch('/api/world', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          category: document.getElementById('w-cat').value,
+          title: document.getElementById('w-title').value,
+          content: document.getElementById('w-content').value,
+          is_canon_locked: document.getElementById('w-lock').checked
+        })
+      });
+      alert('Entri Dunia disimpan!');
+      loadState();
+    }
+
+    async function injectMemory() {
+      await fetch('/api/memories', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          layer: document.getElementById('m-layer').value,
+          subject: document.getElementById('m-subject').value,
+          content: document.getElementById('m-content').value,
+          is_canon_locked: document.getElementById('m-lock').checked
+        })
+      });
+      alert('Memori disuntikkan ke AI!');
+      loadState();
+    }
+
+    async function saveSettings() {
+      await fetch('/api/settings', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          absolute_mc_control: document.getElementById('set-mc').checked,
+          anti_repetition: document.getElementById('set-rep').checked,
+          canon_enforcement: document.getElementById('set-canon').checked,
+          npc_independence: document.getElementById('set-npc').checked,
+          pacing_control: document.getElementById('set-pacing').value,
+          narration_length: document.getElementById('set-length').value,
+          dialogue_ratio: document.getElementById('set-ratio').value,
+          genre: document.getElementById('set-genre').value
+        })
+      });
+      alert('Aturan Roleplay diperbarui!');
+    }
+
+    async function addProvider() {
+      await fetch('/api/providers', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          name: document.getElementById('p-name').value,
+          base_url: document.getElementById('p-url').value,
+          api_key: document.getElementById('p-key').value,
+          models: document.getElementById('p-models').value
+        })
+      });
+      alert('Provider API tersimpan!');
+      loadState();
+    }
+
+    async function assignWorker() {
+      await fetch('/api/workers', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          worker_role: document.getElementById('wk-role').value,
+          provider_id: document.getElementById('wk-provider').value,
+          model_name: document.getElementById('wk-model').value
+        })
+      });
+      alert('AI Worker berhasil dikonfigurasi!');
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
